@@ -6,62 +6,63 @@
 
 ## MySQL Query
 
+    -- Define tables
     CREATE TABLE user (
-      userID INT PRIMARY KEY AUTO_INCREMENT,
+      user_id INT PRIMARY KEY AUTO_INCREMENT,
       username VARCHAR(255) NOT NULL,
       password VARCHAR(255) NOT NULL,
-      isFaculty BOOLEAN
+      is_faculty BOOLEAN
     );
 
     CREATE TABLE student (
-      studentID INT PRIMARY KEY AUTO_INCREMENT,
-      firstName VARCHAR(255) NOT NULL,
-      middleName VARCHAR(255),
-      lastName VARCHAR(255) NOT NULL,
-      contactNumber VARCHAR(15),
+      student_id INT PRIMARY KEY AUTO_INCREMENT,
+      first_name VARCHAR(255) NOT NULL,
+      middle_name VARCHAR(255),
+      last_name VARCHAR(255) NOT NULL,
+      contact_number VARCHAR(15),
       email VARCHAR(255),
-      userID INT,
-      FOREIGN KEY (userID) REFERENCES user(userID)
+      user_id INT,
+      FOREIGN KEY (user_id) REFERENCES user(user_id)
     );
 
     CREATE TABLE faculty (
-      facultyID INT PRIMARY KEY AUTO_INCREMENT,
-      firstName VARCHAR(255) NOT NULL,
-      middleName VARCHAR(255),
-      lastName VARCHAR(255) NOT NULL,
-      contactNumber VARCHAR(15),
+      faculty_id INT PRIMARY KEY AUTO_INCREMENT,
+      first_name VARCHAR(255) NOT NULL,
+      middle_name VARCHAR(255),
+      last_name VARCHAR(255) NOT NULL,
+      contact_number VARCHAR(15),
       email VARCHAR(255),
-      userID INT,
-      FOREIGN KEY (userID) REFERENCES user(userID)
+      user_id INT,
+      FOREIGN KEY (user_id) REFERENCES user(user_id)
     );
 
     CREATE TABLE course (
-      courseID INT PRIMARY KEY AUTO_INCREMENT,
-      courseName VARCHAR(255) NOT NULL,
-      syllabus LONGTEXT,
-      meetingTime TIMESTAMP,
+      course_id INT PRIMARY KEY AUTO_INCREMENT,
+      course_name VARCHAR(255) NOT NULL,
+      syllabus LONGBLOB,
+      meeting_time TIMESTAMP,
       prerequisites VARCHAR(255),
-      facultyID INT,
-      FOREIGN KEY (facultyID) REFERENCES faculty(facultyID)
+      faculty_id INT,
+      FOREIGN KEY (faculty_id) REFERENCES faculty(faculty_id)
     );
 
     CREATE TABLE enrollment (
-      enrollmentID INT PRIMARY KEY AUTO_INCREMENT,
-      studentID INT,
-      courseID INT,
-      enrollmentDate TIMESTAMP,
-      facultyID INT,
-      FOREIGN KEY (studentID) REFERENCES student(studentID),
-      FOREIGN KEY (courseID) REFERENCES course(courseID),
-      FOREIGN KEY (facultyID) REFERENCES faculty(facultyID)
+      enrollment_id INT PRIMARY KEY AUTO_INCREMENT,
+      student_id INT,
+      course_id INT,
+      enrollment_date TIMESTAMP,
+      faculty_id INT,
+      FOREIGN KEY (student_id) REFERENCES student(student_id),
+      FOREIGN KEY (course_id) REFERENCES course(course_id),
+      FOREIGN KEY (faculty_id) REFERENCES faculty(faculty_id)
     );
 
     CREATE TABLE transcript (
-      transcriptID INT PRIMARY KEY AUTO_INCREMENT,
-      studentID INT,
-      courseID INT,
+      transcript_id INT PRIMARY KEY AUTO_INCREMENT,
+      student_id INT,
+      course_id INT,
       grade DOUBLE,
-      creditsEarned INT,
-      FOREIGN KEY (studentID) REFERENCES student(studentID),
-      FOREIGN KEY (courseID) REFERENCES course(courseID)
+      credits_earned INT,
+      FOREIGN KEY (student_id) REFERENCES student(student_id),
+      FOREIGN KEY (course_id) REFERENCES course(course_id)
     );
