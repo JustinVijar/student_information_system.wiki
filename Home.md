@@ -1,60 +1,66 @@
 ## ERD
 
-![400579160_688551330048197_9087624915159309035_n (1)](https://github.com/JustinVijar/student_information_system/assets/145983816/043c3ac7-3528-4675-8b6f-76edf7c9b2f0)
+
+![368043362_688588256585244_4638684232523852141_n](https://github.com/JustinVijar/student_information_system/assets/145983816/1d0e0fe9-54b5-4f02-9327-6f1a072e2873)
 
 
 ## MySQL Query
 
-    -- Create database
-    CREATE DATABASE IF NOT EXISTS student_database_system;
-    USE student_database_system;
-
-    -- Create tables
     CREATE TABLE user (
-      userID INT PRIMARY KEY,
-      username VARCHAR(255),
-      password VARCHAR(255),
+      userID INT PRIMARY KEY AUTO_INCREMENT,
+      username VARCHAR(255) NOT NULL,
+      password VARCHAR(255) NOT NULL,
       isFaculty BOOLEAN
     );
 
     CREATE TABLE student (
-      studentID INT PRIMARY KEY,
-      name VARCHAR(255),
-      contactInformation VARCHAR(255),
+      studentID INT PRIMARY KEY AUTO_INCREMENT,
+      firstName VARCHAR(255) NOT NULL,
+      middleName VARCHAR(255),
+      lastName VARCHAR(255) NOT NULL,
+      contactNumber VARCHAR(15),
+      email VARCHAR(255),
       userID INT,
       FOREIGN KEY (userID) REFERENCES user(userID)
     );
 
     CREATE TABLE faculty (
-      facultyID INT PRIMARY KEY,
-      name VARCHAR(255),
-      contactInformation VARCHAR(255),
+      facultyID INT PRIMARY KEY AUTO_INCREMENT,
+      firstName VARCHAR(255) NOT NULL,
+      middleName VARCHAR(255),
+      lastName VARCHAR(255) NOT NULL,
+      contactNumber VARCHAR(15),
+      email VARCHAR(255),
       userID INT,
       FOREIGN KEY (userID) REFERENCES user(userID)
     );
 
     CREATE TABLE course (
-      courseID INT PRIMARY KEY,
-      courseName VARCHAR(255),
-      syllabus TEXT,
-      meetingTimes VARCHAR(255),
-      prerequisites TEXT
+      courseID INT PRIMARY KEY AUTO_INCREMENT,
+      courseName VARCHAR(255) NOT NULL,
+      syllabus LONGTEXT,
+      meetingTime TIMESTAMP,
+      prerequisites VARCHAR(255),
+      facultyID INT,
+      FOREIGN KEY (facultyID) REFERENCES faculty(facultyID)
     );
 
     CREATE TABLE enrollment (
-      enrollmentID INT PRIMARY KEY,
+      enrollmentID INT PRIMARY KEY AUTO_INCREMENT,
       studentID INT,
       courseID INT,
       enrollmentDate TIMESTAMP,
+      facultyID INT,
       FOREIGN KEY (studentID) REFERENCES student(studentID),
-      FOREIGN KEY (courseID) REFERENCES course(courseID)
+      FOREIGN KEY (courseID) REFERENCES course(courseID),
+      FOREIGN KEY (facultyID) REFERENCES faculty(facultyID)
     );
 
     CREATE TABLE transcript (
-      transcriptID INT PRIMARY KEY,
+      transcriptID INT PRIMARY KEY AUTO_INCREMENT,
       studentID INT,
       courseID INT,
-      grade VARCHAR(10),
+      grade DOUBLE,
       creditsEarned INT,
       FOREIGN KEY (studentID) REFERENCES student(studentID),
       FOREIGN KEY (courseID) REFERENCES course(courseID)
