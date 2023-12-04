@@ -2,7 +2,7 @@
 
 # ER Diagram
 
-![diagram-export-12-4-2023-3_08_29-AM](https://github.com/JustinVijar/student_information_system/assets/145983816/a9bcf163-6d77-4ba1-a5b7-87e0d1ca2649)
+![diagram-export-12-4-2023-3_08_29-AM (1)](https://github.com/JustinVijar/student_information_system/assets/145983816/dc2a0204-6a03-4584-82c9-99519066ae7f)
 
 
 # MySQL Query
