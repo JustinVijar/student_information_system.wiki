@@ -21,7 +21,8 @@
         last_name VARCHAR(255),
         contact_number VARCHAR(20),
         email VARCHAR(255),
-        user_id INT
+        user_id INT,
+        password VARCHAR(255),             --NEW: ADDED THIS
     );
 
     CREATE TABLE student (
@@ -31,7 +32,10 @@
         last_name VARCHAR(255),
         contact_number VARCHAR(20),
         email VARCHAR(255),
-        user_id INT
+        user_id INT,
+        password VARCHAR(255),             --NEW: ADDED THIS
+        year_level VARCHAR(20),            --NEW: ADDED THIS
+        degree_program VARCHAR(50)         --NEW: ADDED THIS
     );
 
     ALTER TABLE faculty
